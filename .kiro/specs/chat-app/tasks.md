@@ -13,8 +13,8 @@ This implementation plan breaks down the chat application into discrete coding t
   - Set up environment configuration files for database connection and JWT secrets
   - _Requirements: All requirements depend on proper project setup_
 
-- [ ] 2. Implement database models and migrations
-  - [ ] 2.1 Create User model with Sequelize
+- [x] 2. Implement database models and migrations
+  - [x] 2.1 Create User model with Sequelize
     - Define User schema with id, email, passwordHash, displayName, authProvider, oauthId, timestamps
     - Add unique indexes on email and (authProvider, oauthId)
     - Add validation constraints for email format
@@ -24,7 +24,7 @@ This implementation plan breaks down the chat application into discrete coding t
     - **Property 1: Valid Registration Creates Account**
     - **Validates: Requirements 1.1**
 
-  - [ ] 2.3 Create Message model with Sequelize
+  - [x] 2.3 Create Message model with Sequelize
     - Define Message schema with id, senderId, recipientId, content, createdAt, deliveredAt, readAt
     - Add foreign key relationships to User model
     - Add composite indexes for conversation queries
@@ -35,12 +35,12 @@ This implementation plan breaks down the chat application into discrete coding t
     - **Property 8: Message Metadata Association**
     - **Validates: Requirements 3.3**
 
-  - [ ] 2.5 Create RefreshToken model with Sequelize
+  - [x] 2.5 Create RefreshToken model with Sequelize
     - Define RefreshToken schema with id, userId, token, expiresAt, createdAt
     - Add unique index on token and index on userId
     - _Requirements: 1.2, 7.1, 8.1_
 
-  - [ ] 2.6 Create database migration scripts
+  - [x] 2.6 Create database migration scripts
     - Write migrations for creating all tables with proper constraints
     - _Requirements: 5.4_
 
