@@ -44,8 +44,8 @@ This implementation plan breaks down the chat application into discrete coding t
     - Write migrations for creating all tables with proper constraints
     - _Requirements: 5.4_
 
-- [ ] 3. Implement authentication service
-  - [ ] 3.1 Create AuthService class with password hashing
+- [x] 3. Implement authentication service
+  - [x] 3.1 Create AuthService class with password hashing
     - Implement bcrypt password hashing with cost factor 12
     - Implement password validation (minimum 8 characters)
     - Implement email format validation
@@ -56,7 +56,7 @@ This implementation plan breaks down the chat application into discrete coding t
     - **Property 4: Short Password Rejection**
     - **Validates: Requirements 1.3, 1.4**
 
-  - [ ] 3.3 Implement JWT token generation and verification
+  - [x] 3.3 Implement JWT token generation and verification
     - Create functions to generate access tokens (15min expiry) and refresh tokens (7 days expiry)
     - Create functions to verify and decode JWT tokens
     - Implement token refresh logic
@@ -66,13 +66,13 @@ This implementation plan breaks down the chat application into discrete coding t
     - **Property 2: Authentication Creates Session**
     - **Validates: Requirements 1.2, 2.3**
 
-  - [ ] 3.5 Implement user registration endpoint
+  - [x] 3.5 Implement user registration endpoint
     - Create POST /api/auth/register endpoint
     - Validate email and password, hash password, create user in database
     - Return error for duplicate email or invalid input
     - _Requirements: 1.1, 1.3, 1.4_
 
-  - [ ] 3.6 Implement login endpoint
+  - [x] 3.6 Implement login endpoint
     - Create POST /api/auth/login endpoint
     - Validate credentials, generate JWT tokens, return tokens to client
     - Implement rate limiting (5 attempts per 15 minutes)
@@ -82,7 +82,7 @@ This implementation plan breaks down the chat application into discrete coding t
     - **Property 5: Invalid Credentials Return Error**
     - **Validates: Requirements 1.5**
 
-  - [ ] 3.8 Configure Passport.js strategies for OAuth
+  - [x] 3.8 Configure Passport.js strategies for OAuth
     - Set up Passport.js with Google OAuth strategy
     - Set up Passport.js with Facebook OAuth strategy
     - Create OAuth initiation and callback endpoints
@@ -92,12 +92,12 @@ This implementation plan breaks down the chat application into discrete coding t
     - **Property 6: OAuth Error Handling**
     - **Validates: Requirements 2.4**
 
-  - [ ] 3.10 Implement token refresh endpoint
+  - [x] 3.10 Implement token refresh endpoint
     - Create POST /api/auth/refresh endpoint
     - Verify refresh token, generate new access token, return to client
     - _Requirements: 7.1, 7.4_
 
-  - [ ] 3.11 Implement logout endpoint
+  - [x] 3.11 Implement logout endpoint
     - Create POST /api/auth/logout endpoint
     - Revoke refresh token from database
     - _Requirements: 8.1_
