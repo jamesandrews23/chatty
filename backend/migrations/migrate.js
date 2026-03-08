@@ -67,7 +67,8 @@ async function runMigrations() {
       }
 
       console.log(`Running migration: ${file}`);
-      const migration = await import(join(__dirname, file));
+      const migrationPath = new URL(file, import.meta.url).href;
+      const migration = await import(migrationPath);
       
       await migration.up(sequelize.getQueryInterface(), Sequelize);
       await recordMigration(file);

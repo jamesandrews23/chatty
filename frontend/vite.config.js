@@ -23,6 +23,31 @@ export default defineConfig({
       }
     }
   },
+  build: {
+    // Production build optimizations
+    minify: 'terser',
+    terserOptions: {
+      compress: {
+        drop_console: true, // Remove console.log in production
+        drop_debugger: true
+      }
+    },
+    // Code splitting configuration
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          // Vendor chunk for large dependencies
+          'vendor': ['vue', 'vuex', 'vue-router'],
+          'socket': ['socket.io-client'],
+          'http': ['axios']
+        }
+      }
+    },
+    // Chunk size warnings
+    chunkSizeWarningLimit: 1000,
+    // Source maps for production debugging (optional)
+    sourcemap: false
+  },
   test: {
     globals: true,
     environment: 'jsdom'

@@ -1,8 +1,9 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { Op } from 'sequelize';
-import User from '../models/User.js';
-import RefreshToken from '../models/RefreshToken.js';
+import db from '../models/index.js';
+
+const { User, RefreshToken } = db;
 
 const BCRYPT_COST_FACTOR = 12;
 const MIN_PASSWORD_LENGTH = 8;
